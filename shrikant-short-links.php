@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Shrikant Short Links
- * Plugin URI:        https://wordpress.org/plugins/shrikant-short-links/
+ * Plugin URI:        https://github.com/shrikantgaur/shrikant-short-links
  * Description:       Create branded short URLs, manage redirects, and track clicks directly inside WordPress.
  * Version:           1.0.0
  * Author:            shrikantgaur
