@@ -21,6 +21,8 @@ A lightweight, self-hosted, and high-performance redirect and short link manager
 2. Activate the plugin through the 'Plugins' menu in WordPress Admin.
 3. Access 'Short Links' in your WordPress admin dashboard to start creating links.
 
+Upon activation, the plugin automatically creates the necessary custom database tables (`wp_shrikant_short_links` and `wp_shrikant_redirect_logs`) to store short URL maps and click-stream analytics. An admin submenu named **Short Links** is added to your dashboard sidebar, where you can instantly create links, view real-time logs, configure target URL rules, split redirections, or use the bulk generator.
+
 ## External API & Privacy Disclosure
 
 This plugin queries the public geographical lookup service **ip-api.com** (`http://ip-api.com/json/`) to map visitor IP addresses to countries for redirect logs and dashboard charts. 
