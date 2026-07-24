@@ -23,7 +23,7 @@ $shrikant_short_links_message = isset( $_GET['message'] ) ? sanitize_text_field(
 			</div>
 			<?php if ( ! empty( $logs ) ) : ?>
 				<div class="ssl-header-actions">
-					<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=shrikant-short-links-logs&action=clear_logs' ), 'ssl_clear_logs' ) ); ?>" class="ssl-btn ssl-btn-danger" onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to delete all redirect logs? This cannot be undone.', 'shrikant-short-links' ); ?>');">
+					<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=shrikant-short-links-logs&action=clear_logs' ), 'shrikant_short_links_clear_logs' ) ); ?>" class="ssl-btn ssl-btn-danger" onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to delete all redirect logs? This cannot be undone.', 'shrikant-short-links' ); ?>');">
 						<span class="dashicons dashicons-trash ssl-trash-icon"></span>
 						<?php esc_html_e( 'Clear All Logs', 'shrikant-short-links' ); ?>
 					</a>

@@ -44,7 +44,7 @@ if ( ! empty( $link_data['expiry_date'] ) ) {
 	<?php endif; ?>
 
 	<form method="post" action="" class="ssl-mt-20">
-		<?php wp_nonce_field( 'ssl_save_link' ); ?>
+		<?php wp_nonce_field( 'shrikant_short_links_save_link' ); ?>
 		<input type="hidden" id="ssl_exclude_id" value="<?php echo esc_attr( $id ); ?>" />
 
 		<div class="ssl-grid-2col">

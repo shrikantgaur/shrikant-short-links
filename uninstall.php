@@ -24,5 +24,7 @@ $wpdb->query( "DROP TABLE IF EXISTS {$shrikant_short_links_logs_table}" );
 // phpcs:enable
 
 // Delete any options/settings
-delete_option( 'ssl_default_redirect_type' );
-delete_option( 'ssl_db_version' );
+delete_option( 'shrikant_short_links_default_redirect_type' );
+delete_option( 'shrikant_short_links_anonymize_ips' );
+delete_option( 'shrikant_short_links_log_pruning_days' );
+delete_option( 'shrikant_short_links_db_version' );

@@ -69,11 +69,11 @@ class Shrikant_Short_Links_Loader {
 		dbDelta( $sql_logs );
 
 		// Options
-		add_option( 'ssl_default_redirect_type', '301' );
-		add_option( 'ssl_anonymize_ips', '1' );
-		add_option( 'ssl_log_pruning_days', '30' );
+		add_option( 'shrikant_short_links_default_redirect_type', '301' );
+		add_option( 'shrikant_short_links_anonymize_ips', '1' );
+		add_option( 'shrikant_short_links_log_pruning_days', '30' );
 
-		update_option( 'ssl_db_version', '2.0.0' );
+		update_option( 'shrikant_short_links_db_version', '2.0.0' );
 	}
 
 	/**
@@ -89,7 +89,7 @@ class Shrikant_Short_Links_Loader {
 	 */
 	public function __construct() {
 		// Run auto-upgrade migration checks
-		if ( get_option( 'ssl_db_version' ) !== '2.0.0' ) {
+		if ( get_option( 'shrikant_short_links_db_version' ) !== '2.0.0' ) {
 			self::activate();
 		}
 		$this->load_dependencies();
@@ -134,9 +134,9 @@ class Shrikant_Short_Links_Loader {
 			add_action( 'save_post', array( $admin, 'save_shortlink_metabox' ) );
 
 			// AJAX handlers
-			add_action( 'wp_ajax_ssl_check_slug_availability', array( $admin, 'ajax_check_slug_availability' ) );
-			add_action( 'wp_ajax_ssl_generate_slug', array( $admin, 'ajax_generate_slug' ) );
-			add_action( 'wp_ajax_ssl_bulk_generate_links', array( $admin, 'ajax_bulk_generate_links' ) );
+			add_action( 'wp_ajax_shrikant_short_links_check_slug_availability', array( $admin, 'ajax_check_slug_availability' ) );
+			add_action( 'wp_ajax_shrikant_short_links_generate_slug', array( $admin, 'ajax_generate_slug' ) );
+			add_action( 'wp_ajax_shrikant_short_links_bulk_generate_links', array( $admin, 'ajax_bulk_generate_links' ) );
 		}
 	}
 

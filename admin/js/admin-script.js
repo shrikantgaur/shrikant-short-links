@@ -23,7 +23,7 @@ jQuery(document).ready(function ($) {
         }
 
         function showFeedback() {
-            $btn.html('<span class="dashicons dashicons-yes" style="font-size:16px;line-height:1.2;"></span> ' + ssl_admin.copied);
+            $btn.html('<span class="dashicons dashicons-yes" style="font-size:16px;line-height:1.2;"></span> ' + shrikant_short_links_admin.copied);
             $btn.css('background-color', 'var(--ssl-success-light)');
             $btn.css('color', '#047857');
             setTimeout(function () {
@@ -62,14 +62,14 @@ jQuery(document).ready(function ($) {
             // Debounce the input check
             checkTimeout = setTimeout(function () {
                 $.ajax({
-                    url: ssl_admin.ajax_url,
+                    url: shrikant_short_links_admin.ajax_url,
                     type: 'POST',
                     dataType: 'json',
                     data: {
-                        action: 'ssl_check_slug_availability',
+                        action: 'shrikant_short_links_check_slug_availability',
                         slug: slug,
                         exclude_id: excludeId,
-                        nonce: ssl_admin.nonce
+                        nonce: shrikant_short_links_admin.nonce
                     },
                     success: function (response) {
                         if (response.success) {
@@ -93,24 +93,24 @@ jQuery(document).ready(function ($) {
         $btn.prop('disabled', true).text('Generating...');
 
         $.ajax({
-            url: ssl_admin.ajax_url,
+            url: shrikant_short_links_admin.ajax_url,
             type: 'POST',
             dataType: 'json',
             data: {
-                action: 'ssl_generate_slug',
-                nonce: ssl_admin.nonce
+                action: 'shrikant_short_links_generate_slug',
+                nonce: shrikant_short_links_admin.nonce
             },
             success: function (response) {
                 $btn.prop('disabled', false).text('Generate Random');
                 if (response.success) {
                     $slugInput.val(response.data.slug).trigger('input');
                 } else {
-                    alert(response.data.message || ssl_admin.error);
+                    alert(response.data.message || shrikant_short_links_admin.error);
                 }
             },
             error: function () {
                 $btn.prop('disabled', false).text('Generate Random');
-                alert(ssl_admin.error);
+                alert(shrikant_short_links_admin.error);
             }
         });
     });
@@ -143,14 +143,14 @@ jQuery(document).ready(function ($) {
         }
         window.sslPostCheckTimeout = setTimeout(function () {
             $.ajax({
-                url: ssl_admin.ajax_url,
+                url: shrikant_short_links_admin.ajax_url,
                 type: 'POST',
                 dataType: 'json',
                 data: {
-                    action: 'ssl_check_slug_availability',
+                    action: 'shrikant_short_links_check_slug_availability',
                     slug: slug,
                     exclude_id: 0,
-                    nonce: ssl_admin.nonce
+                    nonce: shrikant_short_links_admin.nonce
                 },
                 success: function (response) {
                     if (response.success) {
@@ -173,12 +173,12 @@ jQuery(document).ready(function ($) {
         $btn.prop('disabled', true);
 
         $.ajax({
-            url: ssl_admin.ajax_url,
+            url: shrikant_short_links_admin.ajax_url,
             type: 'POST',
             dataType: 'json',
             data: {
-                action: 'ssl_generate_slug',
-                nonce: ssl_admin.nonce
+                action: 'shrikant_short_links_generate_slug',
+                nonce: shrikant_short_links_admin.nonce
             },
             success: function (response) {
                 $btn.prop('disabled', false);
@@ -231,17 +231,17 @@ jQuery(document).ready(function ($) {
 
             function processBatch(offset) {
                 $.ajax({
-                    url: ssl_admin.ajax_url,
+                    url: shrikant_short_links_admin.ajax_url,
                     type: 'POST',
                     dataType: 'json',
                     data: {
-                        action: 'ssl_bulk_generate_links',
+                        action: 'shrikant_short_links_bulk_generate_links',
                         post_type: postType,
                         slug_rule: slugRule,
                         conflict_handling: conflictHandling,
                         redirect_type: redirectType,
                         offset: offset,
-                        nonce: ssl_admin.nonce
+                        nonce: shrikant_short_links_admin.nonce
                     },
                     success: function (response) {
                         if (response.success) {

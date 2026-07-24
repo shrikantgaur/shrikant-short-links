@@ -22,7 +22,7 @@ $shrikant_short_links_message = isset( $_GET['message'] ) ? sanitize_text_field(
 				<p class="description"><?php esc_html_e( 'Create, manage, and monitor your short URLs and redirects.', 'shrikant-short-links' ); ?></p>
 			</div>
 			<div class="ssl-header-actions ssl-flex-gap-10">
-				<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?action=export_csv' ), 'ssl_export_csv_nonce' ) ); ?>" class="ssl-btn ssl-btn-secondary ssl-btn-header-back">
+				<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?action=export_csv' ), 'shrikant_short_links_export_csv_nonce' ) ); ?>" class="ssl-btn ssl-btn-secondary ssl-btn-header-back">
 					<span class="dashicons dashicons-download ssl-mr-5" style="font-size: 16px; line-height: 1.3;"></span>
 					<?php esc_html_e( 'Export CSV', 'shrikant-short-links' ); ?>
 				</a>
@@ -144,7 +144,7 @@ $shrikant_short_links_message = isset( $_GET['message'] ) ? sanitize_text_field(
 											<?php esc_html_e( 'Edit', 'shrikant-short-links' ); ?>
 										</a>
 										<span style="color: var(--ssl-gray-200);">|</span>
-										<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=shrikant-short-links&action=delete&id=' . $link->id ), 'ssl_delete_link_' . $link->id ) ); ?>" class="ssl-action-link ssl-action-delete" onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to delete this short link?', 'shrikant-short-links' ); ?>');">
+										<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=shrikant-short-links&action=delete&id=' . $link->id ), 'shrikant_short_links_delete_link_' . $link->id ) ); ?>" class="ssl-action-link ssl-action-delete" onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to delete this short link?', 'shrikant-short-links' ); ?>');">
 											<?php esc_html_e( 'Delete', 'shrikant-short-links' ); ?>
 										</a>
 									</div>

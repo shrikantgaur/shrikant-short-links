@@ -37,13 +37,13 @@ $shrikant_short_links_slug_text = isset( $slug ) ? '/' . esc_html( $slug ) : '';
 		<?php endif; ?>
 
 		<form method="post" action="" style="display: flex; flex-direction: column; gap: 15px;">
-			<?php wp_nonce_field( 'ssl_unlock_action_' . ( isset( $slug ) ? $slug : '' ), 'ssl_unlock_nonce' ); ?>
+			<?php wp_nonce_field( 'shrikant_short_links_unlock_action_' . ( isset( $slug ) ? $slug : '' ), 'shrikant_short_links_unlock_nonce' ); ?>
 			<div style="display: flex; flex-direction: column; gap: 6px;">
 				<label for="ssl_password" style="font-size: 13px; font-weight: 600; color: #475569; font-family: inherit;"><?php esc_html_e( 'Enter Password', 'shrikant-short-links' ); ?></label>
-				<input type="password" name="ssl_password" id="ssl_password" style="font-family: inherit; font-size: 15px; padding: 12px 16px; border: 1.5px solid #cbd5e1; border-radius: 10px; outline: none; transition: all 0.2s; box-sizing: border-box; width: 100%;" placeholder="••••••••" required autofocus autocomplete="off" onfocus="this.style.borderColor='#4f46e5'; this.style.boxShadow='0 0 0 4px rgba(79, 70, 229, 0.1)';" onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';" />
+				<input type="password" name="shrikant_short_links_password" id="ssl_password" style="font-family: inherit; font-size: 15px; padding: 12px 16px; border: 1.5px solid #cbd5e1; border-radius: 10px; outline: none; transition: all 0.2s; box-sizing: border-box; width: 100%;" placeholder="••••••••" required autofocus autocomplete="off" onfocus="this.style.borderColor='#4f46e5'; this.style.boxShadow='0 0 0 4px rgba(79, 70, 229, 0.1)';" onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';" />
 			</div>
 			
-			<button type="submit" name="ssl_password_submit" style="font-family: inherit; font-size: 14px; font-weight: 600; background: #4f46e5; color: #ffffff; border: none; border-radius: 10px; padding: 14px; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#4338ca'" onmouseout="this.style.background='#4f46e5'">
+			<button type="submit" name="shrikant_short_links_password_submit" style="font-family: inherit; font-size: 14px; font-weight: 600; background: #4f46e5; color: #ffffff; border: none; border-radius: 10px; padding: 14px; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#4338ca'" onmouseout="this.style.background='#4f46e5'">
 				<?php esc_html_e( 'Unlock & Redirect', 'shrikant-short-links' ); ?>
 			</button>
 		</form>

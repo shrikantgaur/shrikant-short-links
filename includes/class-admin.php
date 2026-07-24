@@ -100,7 +100,7 @@ class Shrikant_Short_Links_Admin {
 		}
 
 		wp_enqueue_style(
-			'ssl-admin-style',
+			'shrikant-short-links-admin-style',
 			SHRIKANT_SHORT_LINKS_URL . 'admin/css/admin-style.css',
 			array(),
 			time(),
@@ -119,7 +119,7 @@ class Shrikant_Short_Links_Admin {
 
 		// Enqueue libraries
 		wp_enqueue_script(
-			'ssl-qrcode-lib',
+			'shrikant-short-links-qrcode-lib',
 			SHRIKANT_SHORT_LINKS_URL . 'admin/js/qrcode.min.js',
 			array(),
 			SHRIKANT_SHORT_LINKS_VERSION,
@@ -128,7 +128,7 @@ class Shrikant_Short_Links_Admin {
 
 		if ( false !== strpos( $hook, 'shrikant-short-links' ) ) {
 			wp_enqueue_script(
-				'ssl-chartjs-lib',
+				'shrikant-short-links-chartjs-lib',
 				SHRIKANT_SHORT_LINKS_URL . 'admin/js/chart.min.js',
 				array(),
 				SHRIKANT_SHORT_LINKS_VERSION,
@@ -137,20 +137,20 @@ class Shrikant_Short_Links_Admin {
 		}
 
 		wp_enqueue_script(
-			'ssl-admin-script',
+			'shrikant-short-links-admin-script',
 			SHRIKANT_SHORT_LINKS_URL . 'admin/js/admin-script.js',
-			array( 'jquery', 'ssl-qrcode-lib' ),
+			array( 'jquery', 'shrikant-short-links-qrcode-lib' ),
 			time(),
 			true
 		);
 
 		// Localize script variables
 		wp_localize_script(
-			'ssl-admin-script',
-			'ssl_admin',
+			'shrikant-short-links-admin-script',
+			'shrikant_short_links_admin',
 			array(
 				'ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce'    => wp_create_nonce( 'ssl_admin_nonce' ),
+				'nonce'    => wp_create_nonce( 'shrikant_short_links_admin_nonce' ),
 				'copied'   => __( 'Copied!', 'shrikant-short-links' ),
 				'error'    => __( 'Error generating slug.', 'shrikant-short-links' ),
 			)
@@ -164,7 +164,7 @@ class Shrikant_Short_Links_Admin {
 		// Process delete action if requested
 		if ( isset( $_GET['action'] ) && 'delete' === $_GET['action'] && isset( $_GET['id'] ) ) {
 			$ssl_link_id = intval( wp_unslash( $_GET['id'] ) );
-			check_admin_referer( 'ssl_delete_link_' . $ssl_link_id );
+			check_admin_referer( 'shrikant_short_links_delete_link_' . $ssl_link_id );
 
 			Shrikant_Short_Links_Shortlink::delete( $ssl_link_id );
 
@@ -210,7 +210,7 @@ class Shrikant_Short_Links_Admin {
 		$link_data = array(
 			'slug'             => '',
 			'target_url'       => '',
-			'redirect_type'    => get_option( 'ssl_default_redirect_type', '301' ),
+			'redirect_type'    => get_option( 'shrikant_short_links_default_redirect_type', '301' ),
 			'password'         => '',
 			'expiry_date'      => '',
 			'max_clicks'       => '',
@@ -246,7 +246,7 @@ class Shrikant_Short_Links_Admin {
 
 		// Handle Form Submission
 		if ( isset( $_POST['submit_shortlink'] ) ) {
-			check_admin_referer( 'ssl_save_link' );
+			check_admin_referer( 'shrikant_short_links_save_link' );
 
 			$slug          = isset( $_POST['slug'] ) ? shrikant_short_links_sanitize_slug( sanitize_text_field( wp_unslash( $_POST['slug'] ) ) ) : '';
 			$target_url    = isset( $_POST['target_url'] ) ? shrikant_short_links_validate_url( esc_url_raw( wp_unslash( $_POST['target_url'] ) ) ) : '';
@@ -340,24 +340,24 @@ class Shrikant_Short_Links_Admin {
 	public function render_settings_page() {
 		$success = false;
 
-		if ( isset( $_POST['submit_ssl_settings'] ) ) {
-			check_admin_referer( 'ssl_save_settings' );
+		if ( isset( $_POST['submit_shrikant_short_links_settings'] ) ) {
+			check_admin_referer( 'shrikant_short_links_save_settings' );
 
 			$default_redirect = isset( $_POST['default_redirect'] ) && in_array( $_POST['default_redirect'], array( '301', '302' ) ) ? sanitize_text_field( wp_unslash( $_POST['default_redirect'] ) ) : '301';
-			update_option( 'ssl_default_redirect_type', $default_redirect );
+			update_option( 'shrikant_short_links_default_redirect_type', $default_redirect );
 
 			$anonymize_ips = isset( $_POST['anonymize_ips'] ) ? '1' : '0';
-			update_option( 'ssl_anonymize_ips', $anonymize_ips );
+			update_option( 'shrikant_short_links_anonymize_ips', $anonymize_ips );
 
 			$log_pruning_days = isset( $_POST['log_pruning_days'] ) ? intval( $_POST['log_pruning_days'] ) : 30;
-			update_option( 'ssl_log_pruning_days', $log_pruning_days );
+			update_option( 'shrikant_short_links_log_pruning_days', $log_pruning_days );
 
 			$success = true;
 		}
 
-		$default_redirect = get_option( 'ssl_default_redirect_type', '301' );
-		$anonymize_ips    = get_option( 'ssl_anonymize_ips', '1' );
-		$log_pruning_days = get_option( 'ssl_log_pruning_days', '30' );
+		$default_redirect = get_option( 'shrikant_short_links_default_redirect_type', '301' );
+		$anonymize_ips    = get_option( 'shrikant_short_links_anonymize_ips', '1' );
+		$log_pruning_days = get_option( 'shrikant_short_links_log_pruning_days', '30' );
 
 		?>
 		<div class="wrap ssl-admin-wrap">
@@ -373,7 +373,7 @@ class Shrikant_Short_Links_Admin {
 			<?php endif; ?>
 
 			<form method="post" action="" class="ssl-card" style="margin-top: 20px; max-width: 680px; padding: 30px;">
-				<?php wp_nonce_field( 'ssl_save_settings' ); ?>
+				<?php wp_nonce_field( 'shrikant_short_links_save_settings' ); ?>
 				
 				<div class="ssl-form-group">
 					<label for="default_redirect">
@@ -427,7 +427,7 @@ class Shrikant_Short_Links_Admin {
 				</div>
 
 				<div class="ssl-form-actions" style="margin-top: 35px; border-top: 1px solid var(--ssl-gray-100); padding-top: 25px;">
-					<button type="submit" name="submit_ssl_settings" class="ssl-btn ssl-btn-primary" style="padding: 12px 30px; font-weight: 600;">
+					<button type="submit" name="submit_shrikant_short_links_settings" class="ssl-btn ssl-btn-primary" style="padding: 12px 30px; font-weight: 600;">
 						<?php esc_html_e( 'Save Settings', 'shrikant-short-links' ); ?>
 					</button>
 				</div>
@@ -445,7 +445,7 @@ class Shrikant_Short_Links_Admin {
 		
 		foreach ( $post_types as $post_type ) {
 			add_meta_box(
-				'ssl_shortlink_metabox',
+				'shrikant_short_links_shortlink_metabox',
 				__( 'Short Link Manager', 'shrikant-short-links' ),
 				array( $this, 'render_shortlink_metabox' ),
 				$post_type,
@@ -460,7 +460,7 @@ class Shrikant_Short_Links_Admin {
 	 */
 	public function render_shortlink_metabox( $post ) {
 		// Nonce for verification
-		wp_nonce_field( 'ssl_save_metabox', 'ssl_metabox_nonce' );
+		wp_nonce_field( 'shrikant_short_links_save_metabox', 'shrikant_short_links_metabox_nonce' );
 
 		// Check if a short link already exists for this post
 		$shortlink = Shrikant_Short_Links_Shortlink::get_by_post_id( $post->ID );
@@ -481,7 +481,7 @@ class Shrikant_Short_Links_Admin {
 			}
 		}
 		
-		$redirect_type = $shortlink ? $shortlink->redirect_type : get_option( 'ssl_default_redirect_type', '301' );
+		$redirect_type = $shortlink ? $shortlink->redirect_type : get_option( 'shrikant_short_links_default_redirect_type', '301' );
 
 		include SHRIKANT_SHORT_LINKS_PATH . 'templates/metabox-shortlink.php';
 	}
@@ -491,7 +491,7 @@ class Shrikant_Short_Links_Admin {
 	 */
 	public function save_shortlink_metabox( $post_id ) {
 		// Check nonce
-		if ( ! isset( $_POST['ssl_metabox_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ssl_metabox_nonce'] ) ), 'ssl_save_metabox' ) ) {
+		if ( ! isset( $_POST['shrikant_short_links_metabox_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['shrikant_short_links_metabox_nonce'] ) ), 'shrikant_short_links_save_metabox' ) ) {
 			return;
 		}
 
@@ -505,8 +505,8 @@ class Shrikant_Short_Links_Admin {
 			return;
 		}
 
-		$slug          = isset( $_POST['ssl_post_slug'] ) ? shrikant_short_links_sanitize_slug( sanitize_text_field( wp_unslash( $_POST['ssl_post_slug'] ) ) ) : '';
-		$redirect_type = isset( $_POST['ssl_post_redirect_type'] ) && in_array( $_POST['ssl_post_redirect_type'], array( '301', '302' ) ) ? sanitize_text_field( wp_unslash( $_POST['ssl_post_redirect_type'] ) ) : '301';
+		$slug          = isset( $_POST['shrikant_short_links_post_slug'] ) ? shrikant_short_links_sanitize_slug( sanitize_text_field( wp_unslash( $_POST['shrikant_short_links_post_slug'] ) ) ) : '';
+		$redirect_type = isset( $_POST['shrikant_short_links_post_redirect_type'] ) && in_array( $_POST['shrikant_short_links_post_redirect_type'], array( '301', '302' ) ) ? sanitize_text_field( wp_unslash( $_POST['shrikant_short_links_post_redirect_type'] ) ) : '301';
 		$target_url    = get_permalink( $post_id );
 
 		$existing = Shrikant_Short_Links_Shortlink::get_by_post_id( $post_id );
@@ -539,7 +539,7 @@ class Shrikant_Short_Links_Admin {
 	 * AJAX handler: check if a slug is available.
 	 */
 	public function ajax_check_slug_availability() {
-		check_ajax_referer( 'ssl_admin_nonce', 'nonce' );
+		check_ajax_referer( 'shrikant_short_links_admin_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'shrikant-short-links' ) ) );
@@ -565,7 +565,7 @@ class Shrikant_Short_Links_Admin {
 	 * AJAX handler: generate a unique slug.
 	 */
 	public function ajax_generate_slug() {
-		check_ajax_referer( 'ssl_admin_nonce', 'nonce' );
+		check_ajax_referer( 'shrikant_short_links_admin_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'shrikant-short-links' ) ) );
@@ -771,14 +771,14 @@ class Shrikant_Short_Links_Admin {
 	 */
 	public function handle_csv_export_action() {
 		if ( isset( $_GET['action'] ) && 'export_csv' === $_GET['action'] ) {
-			if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'ssl_export_csv_nonce' ) ) {
+			if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'shrikant_short_links_export_csv_nonce' ) ) {
 				wp_die( esc_html__( 'Invalid security token.', 'shrikant-short-links' ) );
 			}
 			Shrikant_Short_Links_Export::export_csv();
 		}
 
 		if ( isset( $_POST['action'] ) && 'export_csv_by_date' === sanitize_text_field( wp_unslash( $_POST['action'] ) ) ) {
-			if ( ! isset( $_POST['ssl_export_date_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ssl_export_date_nonce'] ) ), 'ssl_export_date_action' ) ) {
+			if ( ! isset( $_POST['shrikant_short_links_export_date_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['shrikant_short_links_export_date_nonce'] ) ), 'shrikant_short_links_export_date_action' ) ) {
 				wp_die( esc_html__( 'Invalid security token.', 'shrikant-short-links' ) );
 			}
 
@@ -793,7 +793,7 @@ class Shrikant_Short_Links_Admin {
 	 * AJAX handler: bulk generate links.
 	 */
 	public function ajax_bulk_generate_links() {
-		check_ajax_referer( 'ssl_admin_nonce', 'nonce' );
+		check_ajax_referer( 'shrikant_short_links_admin_nonce', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'shrikant-short-links' ) ) );

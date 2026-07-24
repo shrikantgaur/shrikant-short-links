@@ -39,7 +39,7 @@ $shrikant_short_links_short_url = ! empty( $slug ) ? shrikant_short_links_get_sh
 			</span>
 		</label>
 		<div class="ssl-metabox-input-group">
-			<input type="text" name="ssl_post_slug" id="ssl_post_slug" class="ssl-input ssl-metabox-input ssl-box-sizing ssl-flex-grow" placeholder="slug" value="<?php echo esc_attr( $slug ); ?>" style="height: 38px; font-size: 13px;" />
+			<input type="text" name="shrikant_short_links_post_slug" id="ssl_post_slug" class="ssl-input ssl-metabox-input ssl-box-sizing ssl-flex-grow" placeholder="slug" value="<?php echo esc_attr( $slug ); ?>" style="height: 38px; font-size: 13px;" />
 			<button type="button" id="ssl_btn_generate_post_slug" class="ssl-btn ssl-btn-secondary ssl-metabox-generate-btn ssl-box-sizing" title="<?php esc_attr_e( 'Generate Random', 'shrikant-short-links' ); ?>">
 				<span class="dashicons dashicons-update" style="font-size: 16px; margin: 0; display: inline-block;"></span>
 			</button>
@@ -56,7 +56,7 @@ $shrikant_short_links_short_url = ! empty( $slug ) ? shrikant_short_links_get_sh
 				<span class="ssl-tooltip-text" style="width: 200px;"><?php esc_html_e( '301 redirects cache destinations, 302 temporary redirects count clicks every time.', 'shrikant-short-links' ); ?></span>
 			</span>
 		</label>
-		<select name="ssl_post_redirect_type" id="ssl_post_redirect_type" class="ssl-input ssl-metabox-input" style="height: 38px; font-size: 13px;">
+		<select name="shrikant_short_links_post_redirect_type" id="ssl_post_redirect_type" class="ssl-input ssl-metabox-input" style="height: 38px; font-size: 13px;">
 			<?php foreach ( shrikant_short_links_get_redirect_types() as $shrikant_short_links_code => $shrikant_short_links_label ) : ?>
 				<option value="<?php echo esc_attr( $shrikant_short_links_code ); ?>" <?php selected( $redirect_type, $shrikant_short_links_code ); ?>>
 					<?php echo esc_html( $shrikant_short_links_label ); ?>

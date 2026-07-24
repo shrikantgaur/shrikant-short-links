@@ -55,7 +55,7 @@ class Shrikant_Short_Links_Redirect {
 					session_start();
 				}
 
-				$cookie_key = 'ssl_pass_' . $shortlink->id;
+				$cookie_key = 'shrikant_short_links_pass_' . $shortlink->id;
 				$is_unlocked = false;
 
 				if ( isset( $_SESSION[ $cookie_key ] ) && $_SESSION[ $cookie_key ] === md5( $shortlink->password ) ) {
@@ -64,12 +64,12 @@ class Shrikant_Short_Links_Redirect {
 					$is_unlocked = true;
 				}
 
-				if ( isset( $_POST['ssl_password_submit'] ) && isset( $_POST['ssl_password'] ) ) {
-					if ( ! isset( $_POST['ssl_unlock_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ssl_unlock_nonce'] ) ), 'ssl_unlock_action_' . $shortlink->slug ) ) {
+				if ( isset( $_POST['shrikant_short_links_password_submit'] ) && isset( $_POST['shrikant_short_links_password'] ) ) {
+					if ( ! isset( $_POST['shrikant_short_links_unlock_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['shrikant_short_links_unlock_nonce'] ) ), 'shrikant_short_links_unlock_action_' . $shortlink->slug ) ) {
 						$password_error = __( 'Security check failed. Please refresh and try again.', 'shrikant-short-links' );
 					} else {
-						$ssl_password = sanitize_text_field( wp_unslash( $_POST['ssl_password'] ) );
-						if ( wp_check_password( $ssl_password, $shortlink->password ) || $ssl_password === $shortlink->password ) {
+						$shrikant_short_links_password = sanitize_text_field( wp_unslash( $_POST['shrikant_short_links_password'] ) );
+						if ( wp_check_password( $shrikant_short_links_password, $shortlink->password ) || $shrikant_short_links_password === $shortlink->password ) {
 							$_SESSION[ $cookie_key ] = md5( $shortlink->password );
 							setcookie( $cookie_key, md5( $shortlink->password ), time() + DAY_IN_SECONDS, '/' );
 							$is_unlocked = true;
@@ -156,7 +156,7 @@ class Shrikant_Short_Links_Redirect {
 
 		// Resolve Country details (ip-api.com lookup)
 		if ( '127.0.0.1' !== $original_ip && '::1' !== $original_ip && '0.0.0.0' !== $original_ip ) {
-			$transient_key = 'ssl_geo_' . md5( $original_ip );
+			$transient_key = 'shrikant_short_links_geo_' . md5( $original_ip );
 			$geo_data      = get_transient( $transient_key );
 
 			if ( false === $geo_data ) {
@@ -185,7 +185,7 @@ class Shrikant_Short_Links_Redirect {
 
 		// IP masking check
 		$ip = $original_ip;
-		$anonymize = get_option( 'ssl_anonymize_ips', '1' );
+		$anonymize = get_option( 'shrikant_short_links_anonymize_ips', '1' );
 		if ( '1' === $anonymize ) {
 			$ip = $this->anonymize_ip( $ip );
 		}
@@ -253,7 +253,7 @@ class Shrikant_Short_Links_Redirect {
 	 * Delete logs older than the retention setting.
 	 */
 	private function prune_old_logs() {
-		$prune_days = intval( get_option( 'ssl_log_pruning_days', '30' ) );
+		$prune_days = intval( get_option( 'shrikant_short_links_log_pruning_days', '30' ) );
 
 		if ( $prune_days > 0 ) {
 			global $wpdb;
