@@ -23,6 +23,17 @@ A lightweight, self-hosted, and high-performance redirect and short link manager
 
 Upon activation, the plugin automatically creates the necessary custom database tables (`wp_shrikant_short_links` and `wp_shrikant_redirect_logs`) to store short URL maps and click-stream analytics. An admin submenu named **Short Links** is added to your dashboard sidebar, where you can instantly create links, view real-time logs, configure target URL rules, split redirections, or use the bulk generator.
 
+## Screenshots
+
+1. **Dashboard Overview**: Showing the list of created short links.
+2. **Short Link Creator**: Creating or editing a short link with advanced redirection rules, UTM campaign builder, split testing, and password protection settings.
+3. **Analytics Dashboard**: Showing real-time click timelines, geographical locations, referrers, browsers, and devices breakdown.
+4. **Redirect Logs**: Showing detailed click-stream events with IP address, browser, OS, and timestamp.
+5. **Bulk Generator**: Quickly create short links for custom post types in batches.
+6. **CSV Data Export**: Export data logs with date-range filters.
+7. **Password Page**: Secure screen users see when visiting a locked link.
+8. **Settings Panel**: Configure IP anonymization (GDPR) and logs pruning period settings.
+
 ## External API & Privacy Disclosure
 
 This plugin queries the public geographical lookup service **ip-api.com** (`http://ip-api.com/json/`) to map visitor IP addresses to countries for redirect logs and dashboard charts. 

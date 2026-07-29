@@ -28,6 +28,17 @@ This plugin makes remote requests to "ip-api.com" (http://ip-api.com) to resolve
 - Terms of Service: https://ip-api.com/docs/legal
 - Privacy Policy: https://ip-api.com/docs/legal
 
+== Screenshots ==
+
+1. Dashboard overview showing the list of created short links.
+2. Creating or editing a short link with advanced redirection rules, UTM campaign builder, split testing, and password protection settings.
+3. Analytics dashboard showing real-time click timelines, geographical locations, referrers, browsers, and devices breakdown.
+4. Detailed redirect logs showing click-stream events with IP address, browser, OS, and timestamp.
+5. Bulk generator screen to quickly create short links for custom post types in batches.
+6. CSV data export interface showing date-range filters for offline analytics.
+7. Password protection prompt screen that users see when visiting a locked link.
+8. Settings configuration panel showing IP anonymization (GDPR) and logs pruning period settings.
+
 == Changelog ==
 
 = 1.0.0 =
