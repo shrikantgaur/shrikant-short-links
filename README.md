@@ -1,6 +1,15 @@
 # Shrikant Short Links
 
+![Shrikant Short Links Banner](assets/images/banner.png)
+
+[![WordPress Plugin Version](https://img.shields.io/wordpress/plugin/v/shrikant-short-links.svg)](https://wordpress.org/plugins/shrikant-short-links/)
+[![WordPress Plugin Support](https://img.shields.io/wordpress/plugin/tested/shrikant-short-links.svg)](https://wordpress.org/plugins/shrikant-short-links/)
+[![WordPress Plugin Downloads](https://img.shields.io/wordpress/plugin/dt/shrikant-short-links.svg)](https://wordpress.org/plugins/shrikant-short-links/)
+[![License](https://img.shields.io/github/license/shrikantgaur/shrikant-short-links.svg)](LICENSE)
+
 A lightweight, self-hosted, and high-performance redirect and short link manager for WordPress. Create branded custom URLs, track click analytics, set up password protections, configure A/B testing splits, and bulk generate short URLs.
+
+🔗 **Official Links:** [WordPress.org Plugin Directory](https://wordpress.org/plugins/shrikant-short-links) | [GitHub Repository](https://github.com/shrikantgaur/shrikant-short-links)
 
 ## Features
 
@@ -25,14 +34,38 @@ Upon activation, the plugin automatically creates the necessary custom database 
 
 ## Screenshots
 
-1. **Dashboard Overview**: Showing the list of created short links.
-2. **Short Link Creator**: Creating or editing a short link with advanced redirection rules, UTM campaign builder, split testing, and password protection settings.
-3. **Analytics Dashboard**: Showing real-time click timelines, geographical locations, referrers, browsers, and devices breakdown.
-4. **Redirect Logs**: Showing detailed click-stream events with IP address, browser, OS, and timestamp.
-5. **Bulk Generator**: Quickly create short links for custom post types in batches.
-6. **CSV Data Export**: Export data logs with date-range filters.
-7. **Password Page**: Secure screen users see when visiting a locked link.
-8. **Settings Panel**: Configure IP anonymization (GDPR) and logs pruning period settings.
+### 1. Dashboard Overview
+Showing the list of created short links.
+![Dashboard Overview](assets/images/Screenshot-1.png)
+
+### 2. Short Link Creator
+Creating or editing a short link with advanced redirection rules, UTM campaign builder, split testing, and password protection settings.
+![Short Link Creator](assets/images/Screenshot-2.png)
+
+### 3. Analytics Dashboard
+Showing real-time click timelines, geographical locations, referrers, browsers, and devices breakdown.
+![Analytics Dashboard](assets/images/Screenshot-3.png)
+
+### 4. Redirect Logs
+Showing detailed click-stream events with IP address, browser, OS, and timestamp.
+![Redirect Logs](assets/images/Screenshot-4.png)
+
+### 5. Bulk Generator
+Quickly create short links for custom post types in batches.
+![Bulk Generator](assets/images/Screenshot-5.png)
+
+### 6. CSV Data Export
+Export data logs with date-range filters.
+![CSV Data Export](assets/images/Screenshot-6.png)
+
+### 7. Password Page
+Secure screen users see when visiting a locked link.
+![Password Page](assets/images/Screenshot-7.png)
+
+### 8. Settings Panel
+Configure IP anonymization (GDPR) and logs pruning period settings.
+![Settings Panel](assets/images/Screenshot-8.png)
+
 
 ## External API & Privacy Disclosure
 
